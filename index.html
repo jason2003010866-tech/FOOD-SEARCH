@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>中壢餐廳搜尋</title>
+  <meta name="description" content="中壢地區餐廳搜尋系統，依照關鍵字與料理類型快速找到想吃的店家">
+  <meta name="keywords" content="中壢, 餐廳, 搜尋, 美食, 桃園中壢">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="#hero" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">中壢餐廳搜尋</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">首頁</a></li>
+          <li><a href="#hero-search">餐廳搜尋</a></li>
+          <li><a href="#about">關於本頁</a></li>
+          <li><a href="#contact">聯絡</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero + Search Section -->
+    <section id="hero" class="hero section light-background">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center" id="hero-search">
+          <!-- 說明文字 -->
+          <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+            <h1 class="mb-3">找尋你想吃的<br>中壢美食餐廳</h1>
+            <p class="mb-4 text-muted">
+              輸入關鍵字或選擇料理類型，就可以在中壢區快速找到合適的餐廳。
+              目前範例資料僅供 Demo，也可以之後改成串接實際資料庫或 API。
+            </p>
+
+            <ul class="list-unstyled mb-4">
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 支援餐廳名稱關鍵字搜尋</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 依料理類型（火鍋、拉麵…）篩選</li>
+              <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 顯示地點、評分、價位</li>
+            </ul>
+          </div>
+
+          <!-- 搜尋區塊 -->
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-4">
+
+                <h5 class="mb-3"><i class="bi bi-search me-2"></i>中壢餐廳搜尋</h5>
+
+                <!-- 搜尋條件 -->
+                <div class="row g-3 mb-3">
+                  <div class="col-12">
+                    <label for="searchInput" class="form-label mb-1">關鍵字</label>
+                    <input type="text" id="searchInput" class="form-control"
+                      placeholder="輸入餐廳名稱或料理類型，例如：火鍋、拉麵">
+                  </div>
+
+                  <div class="col-12">
+                    <label for="cuisineSelect" class="form-label mb-1">料理類型</label>
+                    <select id="cuisineSelect" class="form-select">
+                      <option value="all">全部</option>
+                      <!-- app.js 會自動加入其他類型 -->
+                    </select>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- 搜尋結果 -->
+                <div class="mb-2 d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0">搜尋結果</h6>
+                  <small class="text-muted">範例資料：桃園市中壢區</small>
+                </div>
+
+                <div id="restaurantList" class="row g-3 restaurant-list">
+                  <!-- 由 app.js 動態生成餐廳卡片 -->
+                </div>
+
+                <p id="emptyMessage" class="text-muted small mt-3" style="display:none;">
+                  找不到符合條件的餐廳喔～試試看換個關鍵字或料理類型。
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section（簡單保留介紹） -->
+    <section id="about" class="about section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+            <img src="assets/img/restaurant/showcase-2.webp" alt="中壢街景示意" class="img-fluid rounded">
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <h2 class="mb-3">這是一個 Demo 版的中壢餐廳搜尋頁面</h2>
+            <p class="mb-3">
+              前端使用 Bootstrap 版型與自訂的 JavaScript，將固定的餐廳資料（JSON 陣列）顯示成卡片，並提供即時搜尋與篩選功能。
+            </p>
+            <p class="mb-3">
+              之後如果要變成正式專題，可以把資料來源改成：
+            </p>
+            <ul>
+              <li>自己建立的資料庫（MySQL / Firestore 等）</li>
+              <li>Google Maps / Places API 或其他開放資料</li>
+              <li>後端提供的 API（例如 Node.js、PHP、Laravel...）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section（沿用模板，改成簡單說明） -->
+    <section id="contact" class="contact section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>如果你想把這個 Demo 擴充成完整專題，可以在這區塊放上聯絡方式或團隊資訊。</p>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+              <div class="contact-card">
+                <h3>範例聯絡資訊</h3>
+                <p>以下內容可依照專題需求自行修改。</p>
+
+                <div class="contact-details">
+                  <div class="contact-item">
+                    <i class="bi bi-envelope"></i>
+                    <div>
+                      <h4>Email:</h4>
+                      <p>example@project.com</p>
+                    </div>
+                  </div>
+
+                  <div class="contact-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <div>
+                      <h4>地點：</h4>
+                      <p>桃園市中壢區（示意）</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="social-links">
+                  <a href="#"><i class="bi bi-facebook"></i></a>
+                  <a href="#"><i class="bi bi-instagram"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-form-wrapper">
+              <form class="php-email-form">
+                <div class="row">
+                  <div class="col-md-6 form-group">
+                    <label for="name">您的名字</label>
+                    <input type="text" name="name" class="form-control" id="name" placeholder="王小明">
+                  </div>
+                  <div class="col-md-6 form-group mt-3 mt-md-0">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="example@mail.com">
+                  </div>
+                </div>
+                <div class="form-group mt-3">
+                  <label for="subject">主旨</label>
+                  <input type="text" class="form-control" name="subject" id="subject" placeholder="專題合作 / 建議">
+                </div>
+                <div class="form-group mt-3">
+                  <label for="message">訊息內容</label>
+                  <textarea class="form-control" name="message" rows="4" placeholder="想說的話..."></textarea>
+                </div>
+
+                <div class="my-3">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">訊息已送出（Demo 狀態下不會真的寄信）</div>
+                </div>
+
+                <div class="text-center">
+                  <button type="submit">送出訊息</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer light-background">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-6">
+          <p class="mb-1">© 中壢餐廳搜尋 Demo Page</p>
+          <p class="mb-0 small text-muted">此頁面僅作為前端練習與課程展示使用。</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main Template JS -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- 你的餐廳搜尋 JS（請放我之前給你的 app.js） -->
+  <script src="app.js"></script>
+
+</body>
+
+</html>
